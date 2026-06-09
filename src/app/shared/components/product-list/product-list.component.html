@@ -1,0 +1,32 @@
+<div class="container mt-4 mb-4" *ngIf="getAllProducts.length >0; else Nodata">
+    <div class="row">
+        <div class="col-md-4 mb-4" *ngFor="let product of getAllProducts">
+            <div class="card product-card h-100 ">
+
+                <div class="card-header">
+                    <strong>{{ product.serviceName }}</strong>
+                </div>
+
+                <div class="card-body text-center">
+                    <img [src]="product.imageUrl" [alt]="product.serviceName" class="card-img-top product-img">
+                    <p><strong>{{product.provider}}</strong></p>
+                    <p>price: {{product.price}}</p>
+                    <p>imageUrl: {{product.imageUrl}}</p>
+                </div>
+
+                <div class="card-footer d-flex justify-content-between">
+                    <button mat-mini-fab color="primary" (click)="onEditProduct(product)">
+                        <mat-icon>edit</mat-icon>
+                    </button>
+                    <button mat-mini-fab color="warn" (click)="onRemoveProduct(product.serviceId)">
+                        <mat-icon>delete</mat-icon>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<ng-template #Nodata>
+    <p class="alert alert-info">No Data....!!</p>
+</ng-template>

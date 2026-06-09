@@ -1,0 +1,37 @@
+<div class="container">
+    <div class="row">
+
+        <div class="card">
+            <div class="card-body">
+
+                <form #ProductForm="ngForm" (ngSubmit)="onAddProduct()">
+
+                    <div class="form-group">
+                        <label for="serviceName">Service Name</label>
+                        <input type="text" ngModel required name="serviceName" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="provider">Provider</label>
+                        <input type="text" ngModel required name="provider" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="price">Price</label>
+                        <input type="text" ngModel required name="price" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="imageUrl">imageUrl</label>
+                        <input type="text" ngModel required name="imageUrl" class="form-control">
+                    </div>
+
+                    <button *ngIf="!isInEditMode" mat-raised-button color="primary" type="submit" class="w-100">Add
+                        Product</button>
+                    <button *ngIf="isInEditMode" mat-raised-button color="warn" type="button" class="w-100"
+                        (click)="onUpdateProduct()"> Update Product</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
